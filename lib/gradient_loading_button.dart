@@ -1,6 +1,6 @@
 library gradient_loading_button;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'raised_gradient_button.dart';
 
@@ -10,14 +10,12 @@ class LoadingButtonController {
   final _LoadingButtonState _state;
   LoadingButtonController._(this._state);
   Future<void> loading() async => await _state.updateState(ButtonState.loading);
-  Future<void> success(
-          [final Duration delayBeforeIdle =
-              const Duration(seconds: 3)]) async =>
-      await _state.updateState(ButtonState.success, delayBeforeIdle);
-  Future<void> error(
-          [final Duration delayBeforeIdle =
-              const Duration(seconds: 3)]) async =>
-      await _state.updateState(ButtonState.error, delayBeforeIdle);
+  Future<void> success([
+    Duration delayBeforeIdle = const Duration(seconds: 3),
+  ]) async => await _state.updateState(ButtonState.success, delayBeforeIdle);
+  Future<void> error([
+    Duration delayBeforeIdle = const Duration(seconds: 3),
+  ]) async => await _state.updateState(ButtonState.error, delayBeforeIdle);
 }
 
 class LoadingButton extends StatefulWidget {
@@ -55,7 +53,7 @@ class LoadingButton extends StatefulWidget {
   final Widget errorChild;
 
   LoadingButton({
-    final Key? key,
+    Key? key,
     required this.child,
     required this.successChild,
     required this.errorChild,
@@ -93,9 +91,8 @@ class _LoadingButtonState extends State<LoadingButton>
   }
 
   @override
-  Widget build(_) => Center(
-        child: LayoutBuilder(builder: _progressAnimatedBuilder),
-      );
+  Widget build(_) =>
+      Center(child: LayoutBuilder(builder: _progressAnimatedBuilder));
 
   Widget _buttonChild() {
     if (_animationController.isAnimating)
@@ -106,8 +103,9 @@ class _LoadingButtonState extends State<LoadingButton>
         maxHeight: widget.progressIndicatorSize,
         child: CircularProgressIndicator(
           strokeWidth: widget.strokeWidth,
-          valueColor:
-              AlwaysStoppedAnimation<Color>(widget.progressIndicatorColor),
+          valueColor: AlwaysStoppedAnimation<Color>(
+            widget.progressIndicatorColor,
+          ),
         ),
       );
     } else {
@@ -120,19 +118,17 @@ class _LoadingButtonState extends State<LoadingButton>
     }
   }
 
-  AnimatedBuilder _progressAnimatedBuilder(
-      _, final BoxConstraints constraints) {
-    final buttonHeight =
-        constraints.maxHeight != double.infinity ? constraints.maxHeight : 60.0;
-    final widthAnimation = Tween<double>(
-      begin: constraints.maxWidth,
-      end: buttonHeight,
-    ).animate(
-      CurvedAnimation(
-        parent: _animationController,
-        curve: Curves.easeInOut,
-      ),
-    );
+  AnimatedBuilder _progressAnimatedBuilder(_, BoxConstraints constraints) {
+    final buttonHeight = constraints.maxHeight != double.infinity
+        ? constraints.maxHeight
+        : 60.0;
+    final widthAnimation =
+        Tween<double>(begin: constraints.maxWidth, end: buttonHeight).animate(
+          CurvedAnimation(
+            parent: _animationController,
+            curve: Curves.easeInOut,
+          ),
+        );
     return AnimatedBuilder(
       animation: _animationController,
       builder: (_, child) => new SizedBox(
@@ -142,18 +138,14 @@ class _LoadingButtonState extends State<LoadingButton>
             ? ElevatedButton(
                 style: widget.style,
                 child: AnimatedSwitcher(
-                  duration: const Duration(
-                    milliseconds: 250,
-                  ),
+                  duration: const Duration(milliseconds: 250),
                   child: _buttonChild(),
                 ),
                 onPressed: _onPressed,
               )
             : RaisedGradientButton(
                 child: AnimatedSwitcher(
-                  duration: const Duration(
-                    milliseconds: 250,
-                  ),
+                  duration: const Duration(milliseconds: 250),
                   child: _buttonChild(),
                 ),
                 gradient: widget.gradient,
@@ -164,8 +156,10 @@ class _LoadingButtonState extends State<LoadingButton>
     );
   }
 
-  Future<void> updateState(final ButtonState state,
-      [final Duration delayBeforeIdle = const Duration(seconds: 3)]) async {
+  Future<void> updateState(
+    ButtonState state, [
+    Duration delayBeforeIdle = const Duration(seconds: 3),
+  ]) async {
     if (_animationController.isAnimating)
       return;
     else if (_animationController.isCompleted &&
@@ -173,12 +167,9 @@ class _LoadingButtonState extends State<LoadingButton>
       if (mounted) await _animationController.reverse();
       if (mounted) {
         setState(() => _state = state);
-        new Future.delayed(
-          delayBeforeIdle,
-          () {
-            if (mounted) setState(() => _state = ButtonState.idle);
-          },
-        );
+        new Future.delayed(delayBeforeIdle, () {
+          if (mounted) setState(() => _state = ButtonState.idle);
+        });
       }
     } else if (mounted && state == ButtonState.loading) {
       if (mounted) setState(() => _state = state);
@@ -189,6 +180,7 @@ class _LoadingButtonState extends State<LoadingButton>
   void _onPressed() {
     if (widget.onPressed != null &&
         _animationController.isDismissed &&
-        _state == ButtonState.idle) widget.onPressed!(_controller);
+        _state == ButtonState.idle)
+      widget.onPressed!(_controller);
   }
 }

@@ -1,7 +1,8 @@
 import 'dart:math' as math;
+
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The base [StatefulWidget] class for buttons whose style is defined by a [ButtonStyle] object.
 ///
@@ -107,10 +108,16 @@ class RaisedGradientButton extends StatefulWidget {
       return geometry3x;
     } else if (textScaleFactor <= 2) {
       return EdgeInsetsGeometry.lerp(
-          geometry1x, geometry2x, textScaleFactor - 1)!;
+        geometry1x,
+        geometry2x,
+        textScaleFactor - 1,
+      )!;
     }
     return EdgeInsetsGeometry.lerp(
-        geometry2x, geometry3x, textScaleFactor - 2)!;
+      geometry2x,
+      geometry3x,
+      textScaleFactor - 2,
+    )!;
   }
 
   /// A static convenience method that constructs an elevated button
@@ -201,30 +208,43 @@ class RaisedGradientButton extends StatefulWidget {
     ButtonLayerBuilder? backgroundBuilder,
     ButtonLayerBuilder? foregroundBuilder,
   }) {
-    final WidgetStateProperty<Color?>? foregroundColorProp =
-        switch ((foregroundColor, disabledForegroundColor)) {
+    final WidgetStateProperty<Color?>? foregroundColorProp = switch ((
+      foregroundColor,
+      disabledForegroundColor,
+    )) {
       (null, null) => null,
-      (_, _) =>
-        _ElevatedButtonDefaultColor(foregroundColor, disabledForegroundColor),
+      (_, _) => _ElevatedButtonDefaultColor(
+        foregroundColor,
+        disabledForegroundColor,
+      ),
     };
-    final WidgetStateProperty<Color?>? backgroundColorProp =
-        switch ((backgroundColor, disabledBackgroundColor)) {
+    final WidgetStateProperty<Color?>? backgroundColorProp = switch ((
+      backgroundColor,
+      disabledBackgroundColor,
+    )) {
       (null, null) => null,
-      (_, _) =>
-        _ElevatedButtonDefaultColor(backgroundColor, disabledBackgroundColor),
+      (_, _) => _ElevatedButtonDefaultColor(
+        backgroundColor,
+        disabledBackgroundColor,
+      ),
     };
-    final WidgetStateProperty<Color?>? iconColorProp =
-        switch ((iconColor, disabledIconColor)) {
+    final WidgetStateProperty<Color?>? iconColorProp = switch ((
+      iconColor,
+      disabledIconColor,
+    )) {
       (null, null) => null,
       (_, _) => _ElevatedButtonDefaultColor(iconColor, disabledIconColor),
     };
-    final WidgetStateProperty<Color?>? overlayColorProp =
-        switch ((foregroundColor, overlayColor)) {
+    final WidgetStateProperty<Color?>? overlayColorProp = switch ((
+      foregroundColor,
+      overlayColor,
+    )) {
       (null, null) => null,
-      (_, final Color overlayColor) when overlayColor.value == 0 =>
+      (_, final Color overlayColor) when overlayColor.toARGB32() == 0 =>
         const WidgetStatePropertyAll<Color?>(Colors.transparent),
-      (_, _) =>
-        _ElevatedButtonDefaultOverlay((overlayColor ?? foregroundColor)!),
+      (_, _) => _ElevatedButtonDefaultOverlay(
+        (overlayColor ?? foregroundColor)!,
+      ),
     };
     final WidgetStateProperty<double>? elevationValue = switch (elevation) {
       null => null,
@@ -232,7 +252,9 @@ class RaisedGradientButton extends StatefulWidget {
     };
     final WidgetStateProperty<MouseCursor?> mouseCursor =
         _ElevatedButtonDefaultMouseCursor(
-            enabledMouseCursor, disabledMouseCursor);
+          enabledMouseCursor,
+          disabledMouseCursor,
+        );
 
     return ButtonStyle(
       textStyle: WidgetStatePropertyAll<TextStyle?>(textStyle),
@@ -393,8 +415,12 @@ class RaisedGradientButton extends StatefulWidget {
         : styleFrom(
             backgroundColor: colorScheme.primary,
             foregroundColor: colorScheme.onPrimary,
-            disabledBackgroundColor: colorScheme.onSurface.withOpacity(0.12),
-            disabledForegroundColor: colorScheme.onSurface.withOpacity(0.38),
+            disabledBackgroundColor: colorScheme.onSurface.withValues(
+              alpha: 0.12,
+            ),
+            disabledForegroundColor: colorScheme.onSurface.withValues(
+              alpha: 0.38,
+            ),
             shadowColor: theme.shadowColor,
             elevation: 2,
             textStyle: theme.textTheme.labelLarge,
@@ -402,7 +428,8 @@ class RaisedGradientButton extends StatefulWidget {
             minimumSize: const Size(64, 36),
             maximumSize: Size.infinite,
             shape: const RoundedRectangleBorder(
-                borderRadius: BorderRadius.all(Radius.circular(4))),
+              borderRadius: BorderRadius.all(Radius.circular(4)),
+            ),
             enabledMouseCursor: SystemMouseCursors.click,
             disabledMouseCursor: SystemMouseCursors.basic,
             visualDensity: theme.visualDensity,
@@ -510,60 +537,77 @@ class _RaisedGradientButtonState extends State<RaisedGradientButton>
     }
 
     T? resolve<T>(
-        WidgetStateProperty<T>? Function(ButtonStyle? style) getProperty) {
+      WidgetStateProperty<T>? Function(ButtonStyle? style) getProperty,
+    ) {
       return effectiveValue(
         (ButtonStyle? style) => getProperty(style)?.resolve(_states),
       );
     }
 
-    final double? resolvedElevation =
-        resolve<double?>((ButtonStyle? style) => style?.elevation);
-    final TextStyle? resolvedTextStyle =
-        resolve<TextStyle?>((ButtonStyle? style) => style?.textStyle);
-    Color? resolvedBackgroundColor =
-        resolve<Color?>((ButtonStyle? style) => style?.backgroundColor);
-    final Color? resolvedForegroundColor =
-        resolve<Color?>((ButtonStyle? style) => style?.foregroundColor);
-    final Color? resolvedShadowColor =
-        resolve<Color?>((ButtonStyle? style) => style?.shadowColor);
-    final EdgeInsetsGeometry? resolvedPadding =
-        resolve<EdgeInsetsGeometry?>((ButtonStyle? style) => style?.padding);
-    final Size? resolvedMinimumSize =
-        resolve<Size?>((ButtonStyle? style) => style?.minimumSize);
-    final BorderSide? resolvedSide =
-        resolve<BorderSide?>((ButtonStyle? style) => style?.side);
-    final OutlinedBorder? resolvedShape =
-        resolve<OutlinedBorder?>((ButtonStyle? style) => style?.shape);
+    final double? resolvedElevation = resolve<double?>(
+      (ButtonStyle? style) => style?.elevation,
+    );
+    final TextStyle? resolvedTextStyle = resolve<TextStyle?>(
+      (ButtonStyle? style) => style?.textStyle,
+    );
+    Color? resolvedBackgroundColor = resolve<Color?>(
+      (ButtonStyle? style) => style?.backgroundColor,
+    );
+    final Color? resolvedForegroundColor = resolve<Color?>(
+      (ButtonStyle? style) => style?.foregroundColor,
+    );
+    final Color? resolvedShadowColor = resolve<Color?>(
+      (ButtonStyle? style) => style?.shadowColor,
+    );
+    final EdgeInsetsGeometry? resolvedPadding = resolve<EdgeInsetsGeometry?>(
+      (ButtonStyle? style) => style?.padding,
+    );
+    final Size? resolvedMinimumSize = resolve<Size?>(
+      (ButtonStyle? style) => style?.minimumSize,
+    );
+    final BorderSide? resolvedSide = resolve<BorderSide?>(
+      (ButtonStyle? style) => style?.side,
+    );
+    final OutlinedBorder? resolvedShape = resolve<OutlinedBorder?>(
+      (ButtonStyle? style) => style?.shape,
+    );
 
     final WidgetStateMouseCursor resolvedMouseCursor = _MouseCursor(
       (Set<WidgetState> states) => effectiveValue(
-          (ButtonStyle? style) => style?.mouseCursor?.resolve(states)),
+        (ButtonStyle? style) => style?.mouseCursor?.resolve(states),
+      ),
     );
 
     final WidgetStateProperty<Color?> overlayColor =
         WidgetStateProperty.resolveWith<Color?>(
-      (Set<WidgetState> states) => effectiveValue(
-          (ButtonStyle? style) => style?.overlayColor?.resolve(states)),
-    );
+          (Set<WidgetState> states) => effectiveValue(
+            (ButtonStyle? style) => style?.overlayColor?.resolve(states),
+          ),
+        );
 
-    final VisualDensity? resolvedVisualDensity =
-        effectiveValue((ButtonStyle? style) => style?.visualDensity);
-    final MaterialTapTargetSize? resolvedTapTargetSize =
-        effectiveValue((ButtonStyle? style) => style?.tapTargetSize);
-    final Duration? resolvedAnimationDuration =
-        effectiveValue((ButtonStyle? style) => style?.animationDuration);
-    final bool? resolvedEnableFeedback =
-        effectiveValue((ButtonStyle? style) => style?.enableFeedback);
-    final AlignmentGeometry? resolvedAlignment =
-        effectiveValue((ButtonStyle? style) => style?.alignment);
-    final Offset densityAdjustment = resolvedVisualDensity!.baseSizeAdjustment;
-    final BoxConstraints effectiveConstraints =
-        resolvedVisualDensity.effectiveConstraints(
-      BoxConstraints(
-        minWidth: resolvedMinimumSize!.width,
-        minHeight: resolvedMinimumSize.height,
-      ),
+    final VisualDensity? resolvedVisualDensity = effectiveValue(
+      (ButtonStyle? style) => style?.visualDensity,
     );
+    final MaterialTapTargetSize? resolvedTapTargetSize = effectiveValue(
+      (ButtonStyle? style) => style?.tapTargetSize,
+    );
+    final Duration? resolvedAnimationDuration = effectiveValue(
+      (ButtonStyle? style) => style?.animationDuration,
+    );
+    final bool? resolvedEnableFeedback = effectiveValue(
+      (ButtonStyle? style) => style?.enableFeedback,
+    );
+    final AlignmentGeometry? resolvedAlignment = effectiveValue(
+      (ButtonStyle? style) => style?.alignment,
+    );
+    final Offset densityAdjustment = resolvedVisualDensity!.baseSizeAdjustment;
+    final BoxConstraints effectiveConstraints = resolvedVisualDensity
+        .effectiveConstraints(
+          BoxConstraints(
+            minWidth: resolvedMinimumSize!.width,
+            minHeight: resolvedMinimumSize.height,
+          ),
+        );
     final EdgeInsetsGeometry padding = resolvedPadding!
         .add(
           EdgeInsets.only(
@@ -583,20 +627,22 @@ class _RaisedGradientButtonState extends State<RaisedGradientButton>
         _elevation != null &&
         _backgroundColor != null &&
         _elevation != resolvedElevation &&
-        _backgroundColor!.value != resolvedBackgroundColor!.value &&
-        _backgroundColor!.opacity == 1 &&
-        resolvedBackgroundColor.opacity < 1 &&
+        _backgroundColor!.toARGB32() != resolvedBackgroundColor!.toARGB32() &&
+        ((_backgroundColor!.a * 255.0).round().clamp(0, 255) / 0xFF) == 1 &&
+        ((resolvedBackgroundColor.a * 255.0).round().clamp(0, 255) / 0xFF) <
+            1 &&
         resolvedElevation == 0) {
       if (_controller?.duration != resolvedAnimationDuration) {
         _controller?.dispose();
-        _controller = AnimationController(
-          duration: resolvedAnimationDuration,
-          vsync: this,
-        )..addStatusListener((AnimationStatus status) {
-            if (status == AnimationStatus.completed) {
-              setState(() {}); // Rebuild with the final background color.
-            }
-          });
+        _controller =
+            AnimationController(
+              duration: resolvedAnimationDuration,
+              vsync: this,
+            )..addStatusListener((AnimationStatus status) {
+              if (status == AnimationStatus.completed) {
+                setState(() {}); // Rebuild with the final background color.
+              }
+            });
       }
       resolvedBackgroundColor =
           _backgroundColor; // Defer changing the background color.
@@ -684,10 +730,7 @@ class _RaisedGradientButtonState extends State<RaisedGradientButton>
       container: true,
       button: true,
       enabled: widget.enabled,
-      child: _InputPadding(
-        minSize: minSize,
-        child: result,
-      ),
+      child: _InputPadding(minSize: minSize, child: result),
     );
   }
 }
@@ -710,11 +753,8 @@ class _MouseCursor extends WidgetStateMouseCursor {
 /// of the child. This increases the size of the button and the button's
 /// "tap target", but not its material or its ink splashes.
 class _InputPadding extends SingleChildRenderObjectWidget {
-  const _InputPadding({
-    Key? key,
-    Widget? child,
-    required this.minSize,
-  }) : super(key: key, child: child);
+  const _InputPadding({Key? key, Widget? child, required this.minSize})
+    : super(key: key, child: child);
 
   final Size minSize;
 
@@ -725,7 +765,9 @@ class _InputPadding extends SingleChildRenderObjectWidget {
 
   @override
   void updateRenderObject(
-      BuildContext context, covariant _RenderInputPadding renderObject) {
+    BuildContext context,
+    covariant _RenderInputPadding renderObject,
+  ) {
     renderObject.minSize = minSize;
   }
 }
@@ -769,9 +811,10 @@ class _RenderInputPadding extends RenderShiftedBox {
     return 0.0;
   }
 
-  Size _computeSize(
-      {required BoxConstraints constraints,
-      required ChildLayouter layoutChild}) {
+  Size _computeSize({
+    required BoxConstraints constraints,
+    required ChildLayouter layoutChild,
+  }) {
     if (child != null) {
       final Size childSize = layoutChild(child!, constraints);
       final double height = math.max(childSize.width, minSize.width);
@@ -797,8 +840,9 @@ class _RenderInputPadding extends RenderShiftedBox {
     );
     if (child != null) {
       final BoxParentData childParentData = child!.parentData! as BoxParentData;
-      childParentData.offset =
-          Alignment.center.alongOffset(size - child!.size as Offset);
+      childParentData.offset = Alignment.center.alongOffset(
+        size - child!.size as Offset,
+      );
     }
   }
 
@@ -861,13 +905,13 @@ class _ElevatedButtonDefaultOverlay extends WidgetStateProperty<Color?>
   @override
   Color? resolve(Set<WidgetState> states) {
     if (states.contains(WidgetState.pressed)) {
-      return overlay.withOpacity(0.1);
+      return overlay.withValues(alpha: 0.1);
     }
     if (states.contains(WidgetState.hovered)) {
-      return overlay.withOpacity(0.08);
+      return overlay.withValues(alpha: 0.08);
     }
     if (states.contains(WidgetState.focused)) {
-      return overlay.withOpacity(0.1);
+      return overlay.withValues(alpha: 0.1);
     }
     return null;
   }
@@ -900,7 +944,8 @@ class _ElevatedButtonDefaultElevation extends WidgetStateProperty<double>
 
 @immutable
 class _ElevatedButtonDefaultMouseCursor
-    extends WidgetStateProperty<MouseCursor?> with Diagnosticable {
+    extends WidgetStateProperty<MouseCursor?>
+    with Diagnosticable {
   _ElevatedButtonDefaultMouseCursor(this.enabledCursor, this.disabledCursor);
 
   final MouseCursor? enabledCursor;
@@ -924,11 +969,11 @@ class _ElevatedButtonDefaultMouseCursor
 
 class _ElevatedButtonDefaultsM3 extends ButtonStyle {
   _ElevatedButtonDefaultsM3(this.context)
-      : super(
-          animationDuration: kThemeChangeDuration,
-          enableFeedback: true,
-          alignment: Alignment.center,
-        );
+    : super(
+        animationDuration: kThemeChangeDuration,
+        enableFeedback: true,
+        alignment: Alignment.center,
+      );
 
   final BuildContext context;
   late final ColorScheme _colors = Theme.of(context).colorScheme;
@@ -936,13 +981,14 @@ class _ElevatedButtonDefaultsM3 extends ButtonStyle {
   @override
   WidgetStateProperty<TextStyle?> get textStyle =>
       WidgetStatePropertyAll<TextStyle?>(
-          Theme.of(context).textTheme.labelLarge);
+        Theme.of(context).textTheme.labelLarge,
+      );
 
   @override
   WidgetStateProperty<Color?>? get backgroundColor =>
       WidgetStateProperty.resolveWith((Set<WidgetState> states) {
         if (states.contains(WidgetState.disabled)) {
-          return _colors.onSurface.withOpacity(0.12);
+          return _colors.onSurface.withValues(alpha: 0.12);
         }
         return _colors.surfaceContainerLow;
       });
@@ -951,7 +997,7 @@ class _ElevatedButtonDefaultsM3 extends ButtonStyle {
   WidgetStateProperty<Color?>? get foregroundColor =>
       WidgetStateProperty.resolveWith((Set<WidgetState> states) {
         if (states.contains(WidgetState.disabled)) {
-          return _colors.onSurface.withOpacity(0.38);
+          return _colors.onSurface.withValues(alpha: 0.38);
         }
         return _colors.primary;
       });
@@ -960,13 +1006,13 @@ class _ElevatedButtonDefaultsM3 extends ButtonStyle {
   WidgetStateProperty<Color?>? get overlayColor =>
       WidgetStateProperty.resolveWith((Set<WidgetState> states) {
         if (states.contains(WidgetState.pressed)) {
-          return _colors.primary.withOpacity(0.1);
+          return _colors.primary.withValues(alpha: 0.1);
         }
         if (states.contains(WidgetState.hovered)) {
-          return _colors.primary.withOpacity(0.08);
+          return _colors.primary.withValues(alpha: 0.08);
         }
         if (states.contains(WidgetState.focused)) {
-          return _colors.primary.withOpacity(0.1);
+          return _colors.primary.withValues(alpha: 0.1);
         }
         return null;
       });

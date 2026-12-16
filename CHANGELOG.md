@@ -1,3 +1,10 @@
+## [0.1.2]
+
+- remove nullsafety
+- Update example AGP to version 9.5.3
+- Update example kotlin to version 2.5.0
+- Update gradle version to 9.9.4
+
 ## [0.1.2-nullsafety.0]
 
 - fix enableFeedback no longer nullable

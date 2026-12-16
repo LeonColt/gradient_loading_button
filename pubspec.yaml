@@ -1,15 +1,16 @@
 name: gradient_loading_button
 description: Gradient loading button with success and error result
-version: 0.1.2-nullsafety.0
+version: 0.1.2
 author: LeonColt<lionmanbloodsucker@yahoo.com>
 homepage: https://github.com/LeonColt/gradient_loading_button
 
 environment:
-  sdk: '>=3.0.5 <4.0.0'
+  sdk: '>=3.14.0 <4.0.0'
 
 dependencies:
   flutter:
     sdk: flutter
+  material_ui: ^1.14.0
 
 dev_dependencies:
   flutter_test:

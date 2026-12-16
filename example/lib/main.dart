@@ -1,7 +1,7 @@
 import 'dart:math';
 
-import 'package:flutter/material.dart';
 import 'package:gradient_loading_button/gradient_loading_button.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   runApp(MyApp());
@@ -40,40 +40,31 @@ class MyHomePage extends StatelessWidget {
     return MaterialApp(
       title: "Progress Button Sample",
       home: Scaffold(
-        appBar: AppBar(
-          title: Text("Sample"),
-        ),
+        appBar: AppBar(title: Text("Sample")),
         body: Center(
           child: Container(
             width: 200,
             height: 60,
             child: LoadingButton(
-              gradient: new LinearGradient(colors: <Color>[
-                Colors.red,
-                Colors.blue,
-              ]),
+              gradient: new LinearGradient(
+                colors: <Color>[Colors.red, Colors.blue],
+              ),
               style: new ButtonStyle(
-                shape: WidgetStatePropertyAll(new RoundedRectangleBorder(
-                  borderRadius:
-                      const BorderRadius.all(const Radius.circular(15.0)),
-                )),
+                shape: WidgetStatePropertyAll(
+                  new RoundedRectangleBorder(
+                    borderRadius: const BorderRadius.all(
+                      const Radius.circular(15.0),
+                    ),
+                  ),
+                ),
               ),
               strokeWidth: 2,
               child: Text(
                 "Sample",
-                style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 24,
-                ),
+                style: TextStyle(color: Colors.white, fontSize: 24),
               ),
-              errorChild: const Icon(
-                Icons.close_sharp,
-                color: Colors.white,
-              ),
-              successChild: const Icon(
-                Icons.check_sharp,
-                color: Colors.white,
-              ),
+              errorChild: const Icon(Icons.close_sharp, color: Colors.white),
+              successChild: const Icon(Icons.check_sharp, color: Colors.white),
               onPressed: (controller) async {
                 await controller.loading();
                 await new Future.delayed(const Duration(seconds: 3));
